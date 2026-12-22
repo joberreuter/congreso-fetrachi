@@ -264,7 +264,7 @@ const TIPOS = {
   'Experiencia aplicada o innovación': [EXP,'De clubes, entrenadores, profesionales u organizaciones, con resultados o aprendizajes documentados.'],
   'Herramienta tecnológica o metodológica': [EXP,'Para entrenar u organizar carreras, ya desarrollada o en uso.']
 };
-const EJES = ['Entrenamiento y mejora del rendimiento','Prevención de lesiones','Mujer en el trail running','Tema libre'];
+const EJES = ['Optimización del rendimiento','Prevención de lesiones','Mujer en el trail running','Tema libre'];
 const EXPOSITORES = [
   ['Javier Enríquez-Schmidt','Durabilidad fisiológica en trail running: del laboratorio al cerro','Kinesiólogo, Clínica Costanera Valdivia'],
   ['Magdalena Torres Álvarez','Mujeres de montaña: fisiología, salud y rendimiento en el trail','Medicina del Deporte, Club Deportivo Universidad Católica'],
@@ -326,7 +326,10 @@ if (CONFIG.RECEPTOR) fetch(CONFIG.RECEPTOR).then(r => r.json()).then(r => { if (
 const CLAVE = 'fetrachi2027-trabajo';
 const SIMPLES = ['titulo','tipo','eje','categoria','correo','claves','conflictos','financiamiento','etica','eticaDetalle'];
 const opciones = (id, lista) => $(id).innerHTML = '<option value="">Selecciona</option>' + lista.map(o => `<option>${esc(o)}</option>`).join('');
-opciones('tipo', Object.keys(TIPOS)); opciones('eje', EJES); opciones('categoria', ['General','Estudiantil']);
+opciones('tipo', Object.keys(TIPOS)); opciones('eje', EJES);
+// Transitorio: el receptor publicado aún valida el nombre anterior de este eje.
+$('eje').options[1].value = 'Entrenamiento y mejora del rendimiento';
+ opciones('categoria', ['General','Estudiantil']);
 opciones('etica', ['Aprobado por un comité de ética','Exento de revisión ética','No corresponde']);
 
 const vacio = () => ({ envioId: nuevoId(), autores: [{ nombres:'', apellidos:'', afiliacion:'' }], correspondencia: 0, resumen: {} });
