@@ -20,7 +20,7 @@ h3{font-size:1.06rem;font-weight:700}
 p{margin:0}
 a{color:var(--azul)}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
 .ancho{width:min(1040px,100% - 40px);margin-inline:auto}
 header.barra{position:sticky;top:0;z-index:5;background:var(--noche);color:#fff}
 .barra .ancho{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:20px}
@@ -75,7 +75,6 @@ input[type=file]{font:inherit;max-width:100%}
 .mal{color:#a81d33;font-weight:600;font-size:.88rem;margin-top:5px}
 .cuenta{font-size:.88rem;color:var(--suave);font-variant-numeric:tabular-nums;margin-top:5px}
 .cuenta.pasada{color:#a81d33;font-weight:700}
-.total{position:sticky;top:62px;background:#fff;padding:10px 0;border-bottom:1px solid var(--linea);margin-bottom:16px;z-index:2;font-weight:700}
 .dos{display:grid;gap:0 16px}
 .autor{border:1px solid var(--linea);border-radius:8px;padding:16px;margin-bottom:14px}
 .autor-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -178,7 +177,7 @@ footer a{color:#fff}
     <div>
       <h3>Fechas</h3>
       <ol class="ruta">
-        <li class="clave"><b>11 de enero</b><span>Abre la recepción</span></li>
+        <li class="clave"><b>22 de diciembre</b><span>Abre la recepción</span></li>
         <li class="clave"><b>15 de marzo, 23:59 h</b><span>Cierra la recepción</span></li>
         <li><b>5 de abril</b><span>Resultados</span></li>
         <li><b>12 de abril</b><span>Último día para enviar correcciones</span></li>
@@ -207,9 +206,8 @@ footer a{color:#fff}
       <button type="button" class="texto" id="agregar">Agregar otro autor</button>
       <div class="campo"><label for="correo">Correo de correspondencia</label><p class="ayuda" id="aCorreo">Aquí llegarán el comprobante y los resultados.</p><input type="email" id="correo" autocomplete="email" aria-describedby="aCorreo"></div>
     </fieldset>
-    <fieldset><legend>Resumen</legend>
-      <p class="total cuenta" id="cTotal" aria-live="off"></p>
-      <div id="secciones"></div>
+    <fieldset><legend>Contenido</legend>
+      <div class="campo"><label for="resumen">Resumen</label><p class="ayuda" id="aResumen"></p><textarea id="resumen" maxlength="6000" style="min-height:320px" aria-describedby="aResumen"></textarea><p class="cuenta" id="cTotal"></p></div>
       <div class="campo"><label for="claves">Palabras clave</label><p class="ayuda" id="aClaves">Entre 3 y 5, separadas por comas.</p><input type="text" id="claves" aria-describedby="aClaves"></div>
       <div class="campo"><label for="archivo">Archivo del trabajo (opcional)</label><p class="ayuda" id="aArchivo">PDF o Word, hasta 10 MB.</p><input type="file" id="archivo" accept=".pdf,.doc,.docx" aria-describedby="aArchivo"></div>
     </fieldset>
@@ -255,9 +253,9 @@ const CONFIG = {
   BASES_URL: 'bases-trabajos-libres-2027.pdf',  // enlace al PDF final de las bases
   WELCU: 'https://welcu.com/federacion-deportiva-nacional-de-carreras-de-montana-de-chile/2congreso'
 };
-const APERTURA = new Date('2027-01-11T00:00:00-03:00'), CIERRE = new Date('2027-03-16T00:00:00-03:00');
-const INV = ['Introducción','Objetivo','Métodos','Resultados','Conclusiones','Aplicabilidad práctica'];
-const EXP = ['Contexto','Objetivo','Descripción','Resultados o aprendizajes','Aplicabilidad práctica'];
+const APERTURA = new Date('2026-12-22T00:00:00-03:00'), CIERRE = new Date('2027-03-16T00:00:00-03:00');
+const INV = 'introducción, objetivo, métodos, resultados y conclusiones';
+const EXP = 'contexto, objetivo, descripción y resultados o aprendizajes';
 const TIPOS = {
   'Investigación original': [INV,'Finalizada y con resultados, de enfoque cuantitativo, cualitativo o mixto.'],
   'Revisión sistemática o de alcance': [INV,'Con metodología explícita y resultados.'],
@@ -307,7 +305,7 @@ let estado = Date.now() >= CIERRE ? 'cerrada' : Date.now() >= APERTURA ? 'abiert
 if (!CONFIG.RECEPTOR && estado === 'abierta') estado = 'desconectada';
 function pintarEstado() {
   const textos = {
-    pronto: 'La recepción abre el 11 de enero. Puedes preparar tu resumen desde ya: quedará guardado en este dispositivo.',
+    pronto: 'La recepción aún no está abierta. Puedes preparar tu resumen desde ya: quedará guardado en este dispositivo.',
     abierta: 'Recepción abierta hasta el 15 de marzo de 2027, 23:59 h de Chile continental.',
     cerrada: 'La recepción de trabajos cerró el 15 de marzo de 2027.',
     prueba: 'Modo de prueba: los envíos llegan a la planilla con código PRUEBA y no cuentan como postulaciones.',
@@ -315,7 +313,7 @@ function pintarEstado() {
   };
   ['estado','estadoForm'].forEach(i => { $(i).textContent = textos[estado]; $(i).classList.toggle('prueba', estado === 'prueba'); });
   $('enviar').disabled = !['abierta','prueba'].includes(estado);
-  $('enviar').textContent = estado === 'pronto' ? 'Se podrá enviar desde el 11 de enero' : 'Enviar trabajo';
+  $('enviar').textContent = estado === 'pronto' ? 'La recepción aún no está abierta' : 'Enviar trabajo';
   $('irPostular').hidden = estado === 'cerrada';
   $('irPostular').textContent = estado === 'pronto' ? 'Preparar mi resumen' : 'Completar el formulario';
   if (estado === 'cerrada') $('form').hidden = true;
@@ -324,16 +322,17 @@ if (CONFIG.RECEPTOR) fetch(CONFIG.RECEPTOR).then(r => r.json()).then(r => { if (
 
 // ───────── Formulario ─────────
 const CLAVE = 'fetrachi2027-trabajo';
-const SIMPLES = ['titulo','tipo','eje','categoria','correo','claves','conflictos','financiamiento','etica','eticaDetalle'];
+const SIMPLES = ['titulo','resumen','tipo','eje','categoria','correo','claves','conflictos','financiamiento','etica','eticaDetalle'];
 const opciones = (id, lista) => $(id).innerHTML = '<option value="">Selecciona</option>' + lista.map(o => `<option>${esc(o)}</option>`).join('');
 opciones('tipo', Object.keys(TIPOS)); opciones('eje', EJES);
  opciones('categoria', ['General','Estudiantil']);
 opciones('etica', ['Aprobado por un comité de ética','Exento de revisión ética','No corresponde']);
 
-const vacio = () => ({ envioId: nuevoId(), autores: [{ nombres:'', apellidos:'', afiliacion:'' }], correspondencia: 0, resumen: {} });
+const vacio = () => ({ envioId: nuevoId(), autores: [{ nombres:'', apellidos:'', afiliacion:'' }], correspondencia: 0, resumen: '' });
 let d = vacio();
 try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g && g.envioId && Array.isArray(g.autores)) d = g; } catch {}
 if (d.eje === 'Entrenamiento y mejora del rendimiento') d.eje = EJES[0]; // borradores guardados con el nombre anterior
+if (typeof d.resumen === 'object') d.resumen = Object.entries(d.resumen || {}).filter(([, t]) => t.trim()).map(([s, t]) => s + ': ' + t).join('\n\n');
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch {} };
 
 function pintarAutores() {
@@ -345,26 +344,22 @@ function pintarAutores() {
     ${d.autores.length > 1 ? `<button type="button" class="texto" data-quitar="${i}" aria-label="Quitar autor ${i+1}">Quitar</button>` : ''}</div></div>`).join('');
   $('agregar').hidden = d.autores.length >= 20;
 }
-function pintarSecciones() {
-  const s = TIPOS[d.tipo]?.[0];
-  $('secciones').innerHTML = s ? s.map((n, i) => `<div class="campo"><label for="s${i}">${n}</label>${n === 'Aplicabilidad práctica' ? '<p class="ayuda">Qué implican los resultados para corredores, dirigentes, entrenadores o profesionales.</p>' : ''}<textarea id="s${i}" data-s="${n}" maxlength="5000">${esc(d.resumen[n] || '')}</textarea>${n === 'Aplicabilidad práctica' ? '<p class="cuenta" id="cApl"></p>' : ''}</div>`).join('')
-    : '<p class="aviso" style="margin:0 0 18px">Selecciona primero el tipo de trabajo: de él dependen las secciones del resumen.</p>';
+function pintarAyuda() {
+  const e = TIPOS[d.tipo]?.[0];
+  $('aResumen').textContent = (e ? `Incluye ${e}.` : 'Al elegir el tipo de trabajo verás aquí la estructura que debe tener.') + ' Cierra con la aplicabilidad práctica, en máximo 50 palabras.';
   contar();
 }
-const totalPalabras = () => (TIPOS[d.tipo]?.[0] || []).reduce((n, s) => n + palabras(d.resumen[s] || ''), 0);
 function contar() {
   const poner = (id, n, max) => { const e = $(id); if (e) { e.textContent = `${n} de ${max} palabras`; e.classList.toggle('pasada', n > max); } };
-  poner('cTitulo', palabras(d.titulo || ''), 20); poner('cTotal', totalPalabras(), 350);
-  poner('cApl', palabras(d.resumen['Aplicabilidad práctica'] || ''), 50);
+  poner('cTitulo', palabras(d.titulo || ''), 20); poner('cTotal', palabras(d.resumen || ''), 350);
 }
-function pintarTodo() { SIMPLES.forEach(k => $(k).value = d[k] || ''); pintarAutores(); pintarSecciones(); }
+function pintarTodo() { SIMPLES.forEach(k => $(k).value = d[k] || ''); pintarAutores(); pintarAyuda(); }
 
 $('form').addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.a) d.autores[t.dataset.a][t.dataset.k] = t.value;
-  else if (t.dataset.s) d.resumen[t.dataset.s] = t.value;
   else if (t.name === 'corr') d.correspondencia = Number(t.value);
-  else if (SIMPLES.includes(t.id)) { d[t.id] = t.value; if (t.id === 'tipo') pintarSecciones(); }
+  else if (SIMPLES.includes(t.id)) { d[t.id] = t.value; if (t.id === 'tipo') pintarAyuda(); }
   limpiar(t); contar(); guardar();
 });
 $('agregar').onclick = () => { d.autores.push({ nombres:'', apellidos:'', afiliacion:'' }); pintarAutores(); guardar(); $('n' + (d.autores.length - 1)).focus(); };
@@ -394,10 +389,8 @@ function validar() {
   if (!d.categoria) falta('categoria','Selecciona una categoría.');
   d.autores.forEach((a, i) => [['n','nombres','Escribe los nombres.'],['p','apellidos','Escribe los apellidos.'],['f','afiliacion','Escribe la afiliación.']].forEach(([p,k,t]) => { if (!a[k].trim()) falta(p + i, t); }));
   if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test((d.correo || '').trim())) falta('correo','Escribe un correo válido.');
-  const s = TIPOS[d.tipo]?.[0] || [];
-  s.forEach((n, i) => { if (!(d.resumen[n] || '').trim()) falta('s' + i, 'Completa esta sección.'); });
-  if (palabras(d.resumen['Aplicabilidad práctica'] || '') > 50) falta('s' + (s.length - 1), 'Esta sección supera las 50 palabras.');
-  else if (totalPalabras() > 350) falta('s0', `El resumen tiene ${totalPalabras()} palabras y el máximo es 350.`);
+  if (!(d.resumen || '').trim()) falta('resumen','Escribe el resumen.');
+  else if (palabras(d.resumen) > 350) falta('resumen', `El resumen tiene ${palabras(d.resumen)} palabras y el máximo es 350.`);
   const c = listaClaves().length; if (c < 3 || c > 5) falta('claves','Escribe entre 3 y 5 palabras clave, separadas por comas.');
   const f = $('archivo').files[0];
   if (f && !/\.(pdf|docx?)$/i.test(f.name)) falta('archivo','El archivo debe ser PDF o Word.'); else if (f && f.size > 10485760) falta('archivo','El archivo supera los 10 MB.');
