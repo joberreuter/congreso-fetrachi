@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2º Congreso de Trail Running FETRACHI · Valdivia 2027</title>
+<meta name="description" content="Programa, sede y envío de trabajos libres. 7 y 8 de mayo de 2027, Valdivia.">
+<meta name="theme-color" content="#0f2547">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#0f2547;--azul:#2b5ea8;--rojo:#c62f45;--niebla:#eef3f8;--linea:#cbd6e3;--texto:#17243a;--suave:#526178;--blanco:#fff;--ok:#1d7350}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:400 16px/1.55 Montserrat,system-ui,sans-serif;color:var(--texto);background:var(--blanco);padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.06rem;font-weight:700}
+p{margin:0}
+a{color:var(--azul)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+.ancho{width:min(1040px,100% - 40px);margin-inline:auto}
+header.barra{position:sticky;top:0;z-index:5;background:var(--noche);color:#fff}
+.barra .ancho{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:20px}
+.marca{color:#fff;text-decoration:none;font-weight:800;line-height:1.15}
+.marca small{display:block;font-weight:500;font-size:.75rem;color:#b9cbe4}
+nav a{color:#c6d5e9;text-decoration:none;font-weight:600;font-size:.82rem}
+nav a[aria-current]{color:#fff}
+nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--noche);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav a{display:flex;align-items:center;justify-content:center;min-height:58px;border-top:3px solid transparent}
+nav a[aria-current]{border-color:#ff7185}
+main>section{padding:44px 0 64px}
+.portada{background:var(--noche);color:#fff;padding:48px 0 0!important;overflow:hidden}
+.portada h1{font-size:clamp(2.3rem,8.5vw,4.6rem);font-weight:800;letter-spacing:-.035em;max-width:12ch}
+.portada .cuando{font-size:1.1rem;font-weight:600;margin-top:18px}
+.portada .donde{color:#b9cbe4;margin-top:2px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:6px;border:2px solid var(--rojo);background:var(--rojo);color:#fff;font:700 1rem Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.boton:hover{filter:brightness(1.1)}
+.boton.linea{background:transparent;border-color:currentColor;color:inherit}
+.boton:disabled{background:#8592a5;border-color:#8592a5;cursor:not-allowed;filter:none}
+.perfil{display:block;width:100%;height:clamp(110px,20vw,220px);margin-top:36px}
+.bloque{margin-top:36px}
+.bajada{color:var(--suave);margin-top:8px;max-width:64ch}
+/* Fechas: los hitos como puntos de una ruta */
+.ruta{list-style:none;padding:0;margin:24px 0 0;border-left:3px solid var(--azul)}
+.ruta li{position:relative;padding:0 0 20px 24px}
+.ruta li:last-child{padding-bottom:0}
+.ruta li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--azul);box-sizing:border-box}
+.ruta li.clave::before{background:var(--rojo);border-color:var(--rojo)}
+.ruta b{display:block}
+.ruta span{color:var(--suave)}
+.lista{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--linea)}
+.lista>li{padding:18px 0;border-bottom:1px solid var(--linea);display:grid;gap:4px}
+.lista p{color:var(--suave)}
+.hora{font-weight:700;color:var(--azul);font-variant-numeric:tabular-nums}
+.aviso{background:var(--niebla);border-radius:8px;padding:16px 18px;margin-top:24px}
+.aviso.prueba{background:#fff1cf}
+.aviso.error{background:#fde8eb;color:#8d1529}
+.gris{background:var(--niebla)}
+/* Formulario */
+form{margin-top:28px;max-width:760px}
+fieldset{border:0;border-top:3px solid var(--noche);margin:0 0 38px;padding:18px 0 0;min-width:0}
+legend{float:left;width:100%;font-weight:800;font-size:1.25rem;padding:0;margin-bottom:14px}
+legend+*{clear:both}
+.campo{margin-bottom:18px}
+label,.rotulo{display:block;font-weight:600;margin-bottom:6px}
+.ayuda{color:var(--suave);font-size:.88rem;margin:-2px 0 6px}
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;color:inherit;padding:11px 12px;border:1px solid #8797ac;border-radius:6px;background:#fff;min-height:48px}
+textarea{resize:vertical;min-height:104px}
+input[type=file]{font:inherit;max-width:100%}
+[aria-invalid=true]{border-color:var(--rojo)!important;box-shadow:0 0 0 1px var(--rojo)}
+.mal{color:#a81d33;font-weight:600;font-size:.88rem;margin-top:5px}
+.cuenta{font-size:.88rem;color:var(--suave);font-variant-numeric:tabular-nums;margin-top:5px}
+.cuenta.pasada{color:#a81d33;font-weight:700}
+.total{position:sticky;top:62px;background:#fff;padding:10px 0;border-bottom:1px solid var(--linea);margin-bottom:16px;z-index:2;font-weight:700}
+.dos{display:grid;gap:0 16px}
+.autor{border:1px solid var(--linea);border-radius:8px;padding:16px;margin-bottom:14px}
+.autor-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.opcion{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0 0 12px}
+.opcion input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--azul)}
+.texto{background:none;border:0;color:var(--azul);font:600 .95rem Montserrat,system-ui,sans-serif;text-decoration:underline;padding:10px 0;cursor:pointer;min-height:44px}
+.trampa{position:absolute;left:-9999px}
+.codigo{font-size:clamp(2.2rem,9vw,3.6rem);font-weight:800;letter-spacing:-.02em;color:var(--ok);margin:10px 0}
+footer{background:var(--noche);color:#c6d5e9;padding:30px 0;font-size:.92rem}
+footer a{color:#fff}
+@media(min-width:760px){
+  body{padding-bottom:0}
+  nav{position:static;display:flex;gap:26px;padding:0}
+  nav a{min-height:62px;font-size:.95rem}
+  .dos{grid-template-columns:1fr 1fr}
+  .lista>li{grid-template-columns:150px 1fr;gap:20px}
+  .columnas{display:grid;grid-template-columns:1.25fr 1fr;gap:56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="ancho">
+  <a class="marca" href="#inicio">Congreso FETRACHI 2027<small>Valdivia, 7 y 8 de mayo</small></a>
+  <nav aria-label="Principal">
+    <a href="#inicio">Inicio</a><a href="#programa">Programa</a><a href="#trabajos">Trabajos</a><a href="#sede">Sede</a>
+  </nav>
+</div></header>
+
+<main>
+<section id="inicio" class="portada" data-vista>
+  <div class="ancho">
+    <h1>2º Congreso de Trail Running FETRACHI</h1>
+    <p class="cuando">Viernes 7 y sábado 8 de mayo de 2027</p>
+    <p class="donde">Facultad de Medicina UACh, Campus Isla Teja, Valdivia</p>
+    <div class="acciones">
+      <a class="boton" href="#trabajos">Presentar un trabajo</a>
+      <a class="boton linea" data-welcu>Inscribirme</a>
+    </div>
+  </div>
+  <svg class="perfil" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#1d437c" d="M0 170 90 130 170 150 290 70 360 105 470 40 560 100 660 75 780 140 900 60 1010 115 1100 85 1200 125V220H0Z"/>
+    <path fill="#2b5ea8" d="M0 200 130 165 240 185 380 115 470 150 590 95 700 160 830 130 960 180 1080 135 1200 170V220H0Z"/>
+  </svg>
+</section>
+
+<section data-con="inicio"><div class="ancho columnas">
+  <div>
+    <h2>Expositores confirmados</h2>
+    <ul class="lista" id="expositores"></ul>
+  </div>
+  <div class="bloque" style="margin-top:0">
+    <h2>Inscripción</h2>
+    <p class="bajada">Incluye las charlas del sábado, kit de bienvenida, coffee break, fotografía oficial y certificado.</p>
+    <ul class="ruta">
+      <li class="clave"><b>$24.500 + comisión</b><span>Preventa, 50 cupos</span></li>
+      <li><b>$35.000 + comisión</b><span>Valor general</span></li>
+      <li><b>50% de descuento</b><span>Estudiantes, con certificado de alumno regular</span></li>
+      <li><b>$25.000 por taller</b><span>Viernes 7, 15 cupos en cada uno</span></li>
+    </ul>
+    <p class="bajada">Si eres entrenador o entrenadora, o parte de un club de trail, pide tu descuento.</p>
+    <div class="acciones"><a class="boton" data-welcu>Ir a inscripciones</a></div>
+  </div>
+</div></section>
+
+<section id="programa" data-vista><div class="ancho">
+  <h2>Viernes 7: talleres</h2>
+  <p class="bajada">Clínica Costanera, Av. España. Se inscriben y pagan aparte. Los talleres de un mismo horario son simultáneos.</p>
+  <ul class="lista" id="talleres"></ul>
+  <div class="bloque">
+    <h2>Sábado 8: congreso</h2>
+    <p class="bajada">Facultad de Medicina UACh, Campus Isla Teja. Los horarios se publicarán aquí.</p>
+    <ul class="lista">
+      <li><span class="hora">Mañana</span><div><h3>Charlas</h3><p>Con pausa para coffee break.</p></div></li>
+      <li><span class="hora">Tarde</span><div><h3>Conversatorios y pósteres</h3><p>Presentación de los trabajos aceptados.</p></div></li>
+      <li><span class="hora">Cierre</span><div><h3>Salida de trail</h3><p>Lugar y distancia por informar.</p></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="trabajos" data-vista><div class="ancho">
+  <h2>Presenta tu trabajo</h2>
+  <p class="bajada">Convocamos a investigadores, profesionales, entrenadores, clubes, organizadores de carreras y estudiantes a presentar trabajos y experiencias en formato póster.</p>
+  <div class="aviso" id="estado" role="status"></div>
+  <div class="acciones"><a class="boton" href="#postular" id="irPostular">Completar el formulario</a><a class="boton linea" id="bases" hidden>Descargar las bases</a></div>
+  <div class="columnas bloque">
+    <div>
+      <h3>Qué se recibe</h3>
+      <ul class="lista" id="tiposInfo"></ul>
+      <p class="bajada">No se admiten protocolos sin resultados, propuestas futuras ni resúmenes basados solo en opiniones. Todo trabajo debe vincularse con el trail running o las carreras de montaña.</p>
+      <h3 class="bloque">Ten a mano</h3>
+      <ul>
+        <li>Título de hasta 20 palabras.</li>
+        <li>Resumen en español de hasta 350 palabras, sin tablas, figuras ni referencias.</li>
+        <li>Aplicabilidad práctica de hasta 50 palabras, incluidas en las 350.</li>
+        <li>De 3 a 5 palabras clave.</li>
+        <li>Nombre y afiliación de cada autor.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Fechas</h3>
+      <ol class="ruta">
+        <li class="clave"><b>11 de enero</b><span>Abre la recepción</span></li>
+        <li class="clave"><b>15 de marzo, 23:59 h</b><span>Cierra la recepción</span></li>
+        <li><b>5 de abril</b><span>Resultados</span></li>
+        <li><b>12 de abril</b><span>Último día para enviar correcciones</span></li>
+        <li><b>16 de abril</b><span>Último día para confirmar la presentación</span></li>
+        <li class="clave"><b>Sábado 8 de mayo</b><span>Exposición de pósteres en Valdivia</span></li>
+      </ol>
+      <h3 class="bloque">Consultas</h3>
+      <p class="bajada"><a href="mailto:ruben.gajardo@uach.cl">ruben.gajardo@uach.cl</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="postular" data-vista><div class="ancho">
+  <h2>Formulario de trabajos</h2>
+  <p class="bajada">Tu avance se guarda en este dispositivo mientras escribes, salvo el archivo adjunto.</p>
+  <div class="aviso" id="estadoForm" role="status"></div>
+  <form id="form" novalidate>
+    <fieldset><legend>Tu trabajo</legend>
+      <div class="campo"><label for="titulo">Título</label><input type="text" id="titulo" maxlength="400"><p class="cuenta" id="cTitulo"></p></div>
+      <div class="campo"><label for="tipo">Tipo de trabajo</label><select id="tipo"></select></div>
+      <div class="campo"><label for="eje">Eje temático</label><select id="eje"></select></div>
+      <div class="campo"><label for="categoria">Categoría</label><p class="ayuda" id="aCat">Estudiantil: el primer autor es estudiante regular al postular, lo acredita con certificado de alumno regular y presenta el póster. Opta al premio al mejor póster estudiantil.</p><select id="categoria" aria-describedby="aCat"></select></div>
+    </fieldset>
+    <fieldset><legend>Autores</legend>
+      <div id="autores"></div>
+      <button type="button" class="texto" id="agregar">Agregar otro autor</button>
+      <div class="campo"><label for="correo">Correo de correspondencia</label><p class="ayuda" id="aCorreo">Aquí llegarán el comprobante y los resultados.</p><input type="email" id="correo" autocomplete="email" aria-describedby="aCorreo"></div>
+    </fieldset>
+    <fieldset><legend>Resumen</legend>
+      <p class="total cuenta" id="cTotal" aria-live="off"></p>
+      <div id="secciones"></div>
+      <div class="campo"><label for="claves">Palabras clave</label><p class="ayuda" id="aClaves">Entre 3 y 5, separadas por comas.</p><input type="text" id="claves" aria-describedby="aClaves"></div>
+      <div class="campo"><label for="archivo">Archivo del trabajo (opcional)</label><p class="ayuda" id="aArchivo">PDF o Word, hasta 10 MB.</p><input type="file" id="archivo" accept=".pdf,.doc,.docx" aria-describedby="aArchivo"></div>
+    </fieldset>
+    <fieldset><legend>Declaraciones</legend>
+      <div class="campo"><label for="conflictos">Conflictos de interés</label><p class="ayuda" id="aConf">Si no hay, escribe "Ninguno".</p><textarea id="conflictos" maxlength="1500" aria-describedby="aConf" style="min-height:70px"></textarea></div>
+      <div class="campo"><label for="financiamiento">Financiamiento</label><p class="ayuda" id="aFin">Si no hubo, escribe "Sin financiamiento".</p><textarea id="financiamiento" maxlength="1500" aria-describedby="aFin" style="min-height:70px"></textarea></div>
+      <div class="dos">
+        <div class="campo"><label for="etica">Revisión ética</label><select id="etica"></select></div>
+        <div class="campo"><label for="eticaDetalle">Comité y número (si corresponde)</label><input type="text" id="eticaDetalle" maxlength="500"></div>
+      </div>
+      <label class="opcion"><input type="checkbox" id="aceptaBases"><span>Todos los autores aprueban este contenido y aceptan las bases. Autorizamos publicar el resumen con reconocimiento de autoría. Cuando corresponde, contamos con el consentimiento de los participantes y resguardamos su confidencialidad. Si el trabajo es aceptado, al menos un autor se inscribirá y lo presentará en Valdivia.</span></label>
+      <label class="opcion"><input type="checkbox" id="aceptaDatos"><span>Acepto que la organización use estos datos para evaluar el trabajo, contactarme y difundir los trabajos aceptados. Cuento con el acuerdo de los demás autores para entregar los suyos. Para corregirlos o eliminarlos, escribiré a congreso.fetrachi@gmail.com.</span></label>
+    </fieldset>
+    <div class="trampa" aria-hidden="true"><label>No completar<input type="text" id="sitio" tabindex="-1" autocomplete="off"></label></div>
+    <div class="aviso error" id="error" role="alert" hidden></div>
+    <div class="acciones"><button class="boton" id="enviar">Enviar trabajo</button><button type="button" class="texto" id="borrar">Borrar lo escrito</button></div>
+  </form>
+  <div id="recibido" hidden tabindex="-1">
+    <h3>Recibimos tu trabajo</h3>
+    <p class="codigo" id="codigo"></p>
+    <p id="mensajeCorreo"></p>
+    <p class="bajada">Los resultados se informan el 5 de abril.</p>
+    <div class="acciones"><button type="button" class="boton linea" id="otro">Enviar otro trabajo</button></div>
+  </div>
+</div></section>
+
+<section id="sede" data-vista><div class="ancho">
+  <h2>Sede y contacto</h2>
+  <ul class="lista">
+    <li><span class="hora">Viernes 7</span><div><h3>Clínica Costanera</h3><p>Av. España, Valdivia. Talleres.</p><a href="https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Costanera+Valdivia" target="_blank" rel="noopener">Abrir en el mapa</a></div></li>
+    <li><span class="hora">Sábado 8</span><div><h3>Facultad de Medicina UACh</h3><p>Campus Isla Teja, Valdivia. Charlas, conversatorios y pósteres.</p><a href="https://www.google.com/maps/search/?api=1&query=Facultad+de+Medicina+Universidad+Austral+de+Chile+Isla+Teja+Valdivia" target="_blank" rel="noopener">Abrir en el mapa</a></div></li>
+    <li><span class="hora">Contacto</span><div><p><a href="mailto:congreso.fetrachi@gmail.com">congreso.fetrachi@gmail.com</a></p><p><a href="https://www.instagram.com/congreso_fetrachi/" target="_blank" rel="noopener">@congreso_fetrachi</a></p></div></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="ancho">Organizan FETRACHI y la Facultad de Medicina de la Universidad Austral de Chile. Colabora Clínica Costanera.</div></footer>
+
+<script>
+// ───────── Configuración ─────────
+const CONFIG = {
+  RECEPTOR: '',   // URL de la aplicación web de Apps Script (termina en /exec)
+  BASES_URL: '',  // enlace al PDF final de las bases
+  WELCU: 'https://welcu.com/federacion-deportiva-nacional-de-carreras-de-montana-de-chile/2congreso'
+};
+const APERTURA = new Date('2027-01-11T00:00:00-03:00'), CIERRE = new Date('2027-03-16T00:00:00-03:00');
+const INV = ['Introducción','Objetivo','Métodos','Resultados','Conclusiones','Aplicabilidad práctica'];
+const EXP = ['Contexto','Objetivo','Descripción','Resultados o aprendizajes','Aplicabilidad práctica'];
+const TIPOS = {
+  'Investigación original': [INV,'Finalizada y con resultados, de enfoque cuantitativo, cualitativo o mixto.'],
+  'Revisión sistemática o de alcance': [INV,'Con metodología explícita y resultados.'],
+  'Experiencia aplicada o innovación': [EXP,'De clubes, entrenadores, profesionales u organizaciones, con resultados o aprendizajes documentados.'],
+  'Herramienta tecnológica o metodológica': [EXP,'Para entrenar u organizar carreras, ya desarrollada o en uso.']
+};
+const EJES = ['Entrenamiento y mejora del rendimiento','Prevención de lesiones','Mujer en el trail running','Tema libre'];
+const EXPOSITORES = [
+  ['Javier Enríquez-Schmidt','Durabilidad fisiológica en trail running: del laboratorio al cerro','Kinesiólogo, Clínica Costanera Valdivia'],
+  ['Magdalena Torres Álvarez','Mujeres de montaña: fisiología, salud y rendimiento en el trail','Medicina del Deporte, Club Deportivo Universidad Católica'],
+  ['Andrea Gutiérrez B.','Piso pélvico en corredoras de trail running: el segmento invisibilizado del entrenamiento','Kinesióloga, Clínica Costanera Valdivia'],
+  ['Rubén Gajardo-Burgos','Epidemiología, factores de riesgo y prevención en trail running: una hoja de ruta basada en la evidencia','Kinesiólogo, Universidad Austral de Chile']
+];
+const TALLERES = [
+  ['15:00 a 16:30','Lo que nadie dice en carrera','Incontinencia urinaria en la mujer atleta. Klga. Andrea Gutiérrez.'],
+  ['15:00 a 16:30','Prevención de lesiones en trail running','De la investigación a la práctica. Klgo. Rubén Gajardo.'],
+  ['17:00 a 19:00','Del laboratorio al reloj','Cómo aprovechar la evaluación y la tecnología. Dr. Juan Manuel Guzmán y Klgo. Javier Enríquez.'],
+  ['17:00 a 19:00','Entrenamiento de la fuerza y pliometría para corredores de trail','Claves para una mayor economía de carrera. Klgos. Matías Enríquez y Mirko Vidal.']
+];
+
+// ───────── Utilidades ─────────
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const palabras = s => { const t = s.trim(); return t ? t.split(/\s+/).length : 0; };
+const nuevoId = () => Date.now().toString(36) + '-' + [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2,'0')).join('');
+
+// ───────── Contenido y navegación ─────────
+$('expositores').innerHTML = EXPOSITORES.map(([n,t,a]) => `<li style="grid-template-columns:1fr"><h3>${esc(n)}</h3><div>${esc(t)}</div><p>${esc(a)}</p></li>`).join('');
+$('talleres').innerHTML = TALLERES.map(([h,t,d]) => `<li><span class="hora">${h}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('');
+$('tiposInfo').innerHTML = Object.entries(TIPOS).map(([t,[,d]]) => `<li style="grid-template-columns:1fr;gap:4px"><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join('');
+document.querySelectorAll('[data-welcu]').forEach(a => { a.href = CONFIG.WELCU; a.target = '_blank'; a.rel = 'noopener'; });
+if (CONFIG.BASES_URL) { $('bases').href = CONFIG.BASES_URL; $('bases').hidden = false; }
+
+function mostrar() {
+  const vistas = [...document.querySelectorAll('[data-vista]')];
+  const id = vistas.some(v => v.id === location.hash.slice(1)) ? location.hash.slice(1) : 'inicio';
+  vistas.forEach(v => v.hidden = v.id !== id);
+  document.querySelectorAll('[data-con]').forEach(v => v.hidden = v.dataset.con !== id);
+  const activa = id === 'postular' ? 'trabajos' : id;
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + activa ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+addEventListener('hashchange', mostrar);
+
+// ───────── Estado de la recepción ─────────
+let estado = Date.now() >= CIERRE ? 'cerrada' : Date.now() >= APERTURA ? 'abierta' : 'pronto';
+if (!CONFIG.RECEPTOR && estado === 'abierta') estado = 'desconectada';
+function pintarEstado() {
+  const textos = {
+    pronto: 'La recepción abre el 11 de enero. Puedes preparar tu resumen desde ya: quedará guardado en este dispositivo.',
+    abierta: 'Recepción abierta hasta el 15 de marzo de 2027, 23:59 h de Chile continental.',
+    cerrada: 'La recepción de trabajos cerró el 15 de marzo de 2027.',
+    prueba: 'Modo de prueba: los envíos llegan a la planilla con código PRUEBA y no cuentan como postulaciones.',
+    desconectada: 'El envío no está disponible en este momento. Escribe a congreso.fetrachi@gmail.com.'
+  };
+  ['estado','estadoForm'].forEach(i => { $(i).textContent = textos[estado]; $(i).classList.toggle('prueba', estado === 'prueba'); });
+  $('enviar').disabled = !['abierta','prueba'].includes(estado);
+  $('enviar').textContent = estado === 'pronto' ? 'Se podrá enviar desde el 11 de enero' : 'Enviar trabajo';
+  $('irPostular').hidden = estado === 'cerrada';
+  $('irPostular').textContent = estado === 'pronto' ? 'Preparar mi resumen' : 'Completar el formulario';
+  if (estado === 'cerrada') $('form').hidden = true;
+}
+if (CONFIG.RECEPTOR) fetch(CONFIG.RECEPTOR).then(r => r.json()).then(r => { if (r.estado) { estado = r.estado; pintarEstado(); } }).catch(() => {});
+
+// ───────── Formulario ─────────
+const CLAVE = 'fetrachi2027-trabajo';
+const SIMPLES = ['titulo','tipo','eje','categoria','correo','claves','conflictos','financiamiento','etica','eticaDetalle'];
+const opciones = (id, lista) => $(id).innerHTML = '<option value="">Selecciona</option>' + lista.map(o => `<option>${esc(o)}</option>`).join('');
+opciones('tipo', Object.keys(TIPOS)); opciones('eje', EJES); opciones('categoria', ['General','Estudiantil']);
+opciones('etica', ['Aprobado por un comité de ética','Exento de revisión ética','No corresponde']);
+
+const vacio = () => ({ envioId: nuevoId(), autores: [{ nombres:'', apellidos:'', afiliacion:'' }], correspondencia: 0, resumen: {} });
+let d = vacio();
+try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g && g.envioId && Array.isArray(g.autores)) d = g; } catch {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch {} };
+
+function pintarAutores() {
+  $('autores').innerHTML = d.autores.map((a, i) => `<div class="autor" role="group" aria-label="Autor ${i+1}">
+    <div class="dos"><div class="campo"><label for="n${i}">Nombres</label><input type="text" id="n${i}" data-a="${i}" data-k="nombres" maxlength="150" value="${esc(a.nombres)}"></div>
+    <div class="campo"><label for="p${i}">Apellidos</label><input type="text" id="p${i}" data-a="${i}" data-k="apellidos" maxlength="150" value="${esc(a.apellidos)}"></div></div>
+    <div class="campo"><label for="f${i}">Afiliación</label><input type="text" id="f${i}" data-a="${i}" data-k="afiliacion" maxlength="300" placeholder="Institución, club u organización" value="${esc(a.afiliacion)}"></div>
+    <div class="autor-pie"><label class="opcion" style="margin:0"><input type="radio" name="corr" value="${i}" ${d.correspondencia === i ? 'checked' : ''}><span>Autor de correspondencia</span></label>
+    ${d.autores.length > 1 ? `<button type="button" class="texto" data-quitar="${i}" aria-label="Quitar autor ${i+1}">Quitar</button>` : ''}</div></div>`).join('');
+  $('agregar').hidden = d.autores.length >= 20;
+}
+function pintarSecciones() {
+  const s = TIPOS[d.tipo]?.[0];
+  $('secciones').innerHTML = s ? s.map((n, i) => `<div class="campo"><label for="s${i}">${n}</label>${n === 'Aplicabilidad práctica' ? '<p class="ayuda">Qué implican los resultados para corredores, dirigentes, entrenadores o profesionales.</p>' : ''}<textarea id="s${i}" data-s="${n}" maxlength="5000">${esc(d.resumen[n] || '')}</textarea>${n === 'Aplicabilidad práctica' ? '<p class="cuenta" id="cApl"></p>' : ''}</div>`).join('')
+    : '<p class="aviso" style="margin:0 0 18px">Selecciona primero el tipo de trabajo: de él dependen las secciones del resumen.</p>';
+  contar();
+}
+const totalPalabras = () => (TIPOS[d.tipo]?.[0] || []).reduce((n, s) => n + palabras(d.resumen[s] || ''), 0);
+function contar() {
+  const poner = (id, n, max) => { const e = $(id); if (e) { e.textContent = `${n} de ${max} palabras`; e.classList.toggle('pasada', n > max); } };
+  poner('cTitulo', palabras(d.titulo || ''), 20); poner('cTotal', totalPalabras(), 350);
+  poner('cApl', palabras(d.resumen['Aplicabilidad práctica'] || ''), 50);
+}
+function pintarTodo() { SIMPLES.forEach(k => $(k).value = d[k] || ''); pintarAutores(); pintarSecciones(); }
+
+$('form').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.a) d.autores[t.dataset.a][t.dataset.k] = t.value;
+  else if (t.dataset.s) d.resumen[t.dataset.s] = t.value;
+  else if (t.name === 'corr') d.correspondencia = Number(t.value);
+  else if (SIMPLES.includes(t.id)) { d[t.id] = t.value; if (t.id === 'tipo') pintarSecciones(); }
+  limpiar(t); contar(); guardar();
+});
+$('agregar').onclick = () => { d.autores.push({ nombres:'', apellidos:'', afiliacion:'' }); pintarAutores(); guardar(); $('n' + (d.autores.length - 1)).focus(); };
+$('autores').onclick = e => {
+  const i = e.target.dataset.quitar; if (i === undefined) return;
+  d.autores.splice(i, 1);
+  if (d.correspondencia > i) d.correspondencia--; else if (d.correspondencia == i) d.correspondencia = 0;
+  pintarAutores(); guardar(); $('agregar').focus();
+};
+function reiniciar() { d = vacio(); try { localStorage.removeItem(CLAVE); } catch {} $('form').reset(); limpiarTodo(); pintarTodo(); }
+$('borrar').onclick = () => { if (confirm('¿Borrar todo lo que has escrito?')) reiniciar(); };
+
+function limpiar(el) { el.removeAttribute('aria-invalid'); $('mal-' + el.id)?.remove(); }
+function limpiarTodo() { document.querySelectorAll('[aria-invalid]').forEach(limpiar); $('error').hidden = true; }
+function marcar(id, msg) {
+  const el = $(id); el.setAttribute('aria-invalid','true');
+  const p = document.createElement('p'); p.className = 'mal'; p.id = 'mal-' + id; p.textContent = msg;
+  (el.type === 'checkbox' ? el.parentElement : el).after(p);
+}
+const listaClaves = () => (d.claves || '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
+
+function validar() {
+  const m = [], falta = (id, msg) => m.push([id, msg]);
+  if (!(d.titulo || '').trim()) falta('titulo','Escribe el título.'); else if (palabras(d.titulo) > 20) falta('titulo','El título supera las 20 palabras.');
+  if (!d.tipo) falta('tipo','Selecciona el tipo de trabajo.');
+  if (!d.eje) falta('eje','Selecciona un eje.');
+  if (!d.categoria) falta('categoria','Selecciona una categoría.');
+  d.autores.forEach((a, i) => [['n','nombres','Escribe los nombres.'],['p','apellidos','Escribe los apellidos.'],['f','afiliacion','Escribe la afiliación.']].forEach(([p,k,t]) => { if (!a[k].trim()) falta(p + i, t); }));
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test((d.correo || '').trim())) falta('correo','Escribe un correo válido.');
+  const s = TIPOS[d.tipo]?.[0] || [];
+  s.forEach((n, i) => { if (!(d.resumen[n] || '').trim()) falta('s' + i, 'Completa esta sección.'); });
+  if (palabras(d.resumen['Aplicabilidad práctica'] || '') > 50) falta('s' + (s.length - 1), 'Esta sección supera las 50 palabras.');
+  else if (totalPalabras() > 350) falta('s0', `El resumen tiene ${totalPalabras()} palabras y el máximo es 350.`);
+  const c = listaClaves().length; if (c < 3 || c > 5) falta('claves','Escribe entre 3 y 5 palabras clave, separadas por comas.');
+  const f = $('archivo').files[0];
+  if (f && !/\.(pdf|docx?)$/i.test(f.name)) falta('archivo','El archivo debe ser PDF o Word.'); else if (f && f.size > 10485760) falta('archivo','El archivo supera los 10 MB.');
+  if (!(d.conflictos || '').trim()) falta('conflictos','Completa esta declaración.');
+  if (!(d.financiamiento || '').trim()) falta('financiamiento','Completa esta declaración.');
+  if (!d.etica) falta('etica','Selecciona una opción.');
+  if (!$('aceptaBases').checked) falta('aceptaBases','Debes aceptar para enviar.');
+  if (!$('aceptaDatos').checked) falta('aceptaDatos','Debes aceptar para enviar.');
+  return m;
+}
+const aBase64 = f => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = () => mal(new Error('archivo')); r.readAsDataURL(f); });
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); limpiarTodo();
+  const fallas = validar();
+  if (fallas.length) {
+    fallas.forEach(f => marcar(...f));
+    $('error').textContent = fallas.length === 1 ? 'Falta corregir 1 campo.' : `Faltan corregir ${fallas.length} campos.`; $('error').hidden = false;
+    $(fallas[0][0]).focus(); return;
+  }
+  const boton = $('enviar'); boton.disabled = true; boton.textContent = 'Enviando…';
+  try {
+    const f = $('archivo').files[0];
+    const envio = { ...d, correo: d.correo.trim(), palabrasClave: listaClaves(), aceptaBases: true, aceptaDatos: true, sitio: $('sitio').value,
+      archivo: f ? { nombre: f.name, base64: await aBase64(f) } : null };
+    // Sin cabecera JSON a propósito: así Apps Script acepta la solicitud desde otro dominio.
+    const r = await (await fetch(CONFIG.RECEPTOR, { method: 'POST', body: JSON.stringify(envio) })).json();
+    if (!r.ok) { $('error').textContent = r.error; $('error').hidden = false; return; }
+    $('codigo').textContent = r.codigo;
+    $('mensajeCorreo').textContent = r.correoEnviado ? `Enviamos un comprobante a ${envio.correo}. Si no aparece, revisa el correo no deseado.` : 'Anota este código: es tu comprobante de recepción.';
+    reiniciar(); $('form').hidden = true; $('recibido').hidden = false; $('recibido').focus(); scrollTo({ top: 0, behavior: 'instant' });
+  } catch {
+    $('error').textContent = 'No pudimos confirmar el envío. Revisa tu conexión e intenta de nuevo: si ya había llegado, no se duplicará.'; $('error').hidden = false;
+  } finally { pintarEstado(); }
+});
+$('otro').onclick = () => { $('recibido').hidden = true; $('form').hidden = false; scrollTo({ top: 0, behavior: 'instant' }); $('titulo').focus(); };
+
+pintarTodo(); pintarEstado(); mostrar();
+</script>
+</body>
+</html>
