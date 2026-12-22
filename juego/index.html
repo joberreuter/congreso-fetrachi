@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>El pudú y la estrella · Congreso FETRACHI 2027</title>
+<title>La Última Carrera del Año · Congreso FETRACHI 2027</title>
 <meta name="description" content="Ayuda al pudú a llegar a la estrella y gana 20% de descuento para el 2º Congreso de Trail Running FETRACHI.">
 <meta name="theme-color" content="#071d3d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@ p{margin:12px 0 0}
 <canvas id="c" role="img" aria-label="Juego: un pudú con zapatillas corre por un sendero de noche"></canvas>
 
 <div class="panel" id="inicio"><div class="tarjeta">
-  <h1>El pudú y la estrella</h1>
+  <h1>La Última Carrera del Año</h1>
   <p>Llévalo por el sendero hasta la estrella y gana <b>20% de descuento</b> adicional en tu inscripción al congreso.</p>
   <p><b>Toca la pantalla para saltar</b> raíces, piedras, troncos y a uno que otro hater. Cuando aparezca el camarógrafo, el pudú va a acelerar para salir bien: ¡que no tropiece en cámara! Tienes 3 vidas.</p>
   <button class="boton" id="jugar">Jugar</button>
@@ -234,7 +234,7 @@ cv.addEventListener('pointerdown', ev => { ev.preventDefault(); saltar(); });
 addEventListener('keydown', ev => { if (['Space', 'ArrowUp'].includes(ev.code) && modo === 'juego') { ev.preventDefault(); if (!ev.repeat) saltar(); } });
 $('jugar').onclick = $('otra').onclick = () => empezar(); $('ayuda').onclick = () => empezar(true);
 $('copiar').onclick = async () => { try { await navigator.clipboard.writeText(codigo()); $('copiar').textContent = 'Código copiado'; } catch { getSelection().selectAllChildren($('codigo')); $('copiar').textContent = 'Mantén presionado el código para copiarlo'; } };
-$('compartir').onclick = async () => { const d = { title: 'El pudú y la estrella', text: 'Ayuda al pudú a llegar a la estrella y gana 20% de descuento para el Congreso de Trail Running FETRACHI', url: location.href.split(/[?#]/)[0] };
+$('compartir').onclick = async () => { const d = { title: 'La Última Carrera del Año', text: 'Ayuda al pudú a llegar a la estrella y gana 20% de descuento para el Congreso de Trail Running FETRACHI', url: location.href.split(/[?#]/)[0] };
   try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); $('compartir').textContent = 'Enlace copiado'; } } catch {} };
 nuevo(); if (Date.now() >= FIN) cerrar(); requestAnimationFrame(ciclo);
 </script>
