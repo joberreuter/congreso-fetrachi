@@ -36,6 +36,9 @@ main>section{padding:44px 0 64px}
 .portada h1{font-size:clamp(2.3rem,8.5vw,4.6rem);font-weight:800;letter-spacing:-.035em;max-width:12ch}
 .portada .cuando{font-size:1.1rem;font-weight:600;margin-top:18px}
 .portada .donde{color:#b9cbe4;margin-top:2px}
+.navidad{display:grid;gap:2px;max-width:560px;margin:0 0 30px;padding:14px 18px;border-radius:10px;background:#ffd34d;color:#17243a;text-decoration:none}
+.navidad b{font-weight:800;font-size:1.1rem}
+.navidad:hover{filter:brightness(1.06)}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:6px;border:2px solid var(--rojo);background:var(--rojo);color:#fff;font:700 1rem Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .boton:hover{filter:brightness(1.1)}
@@ -107,6 +110,7 @@ footer a{color:#fff}
 <main>
 <section id="inicio" class="portada" data-vista>
   <div class="ancho">
+    <a class="navidad" id="navidad" href="juego/" hidden><b>Juego de Navidad</b><span>Lleva al pudú a la estrella y gana 20% de descuento. Hasta el 31 de diciembre.</span></a>
     <h1>2º Congreso de Trail Running FETRACHI</h1>
     <p class="cuando">Viernes 7 y sábado 8 de mayo de 2027</p>
     <p class="donde">Facultad de Medicina UACh, Campus Isla Teja, Valdivia</p>
@@ -288,6 +292,9 @@ $('talleres').innerHTML = TALLERES.map(([h,t,d]) => `<li><span class="hora">${h}
 $('tiposInfo').innerHTML = Object.entries(TIPOS).map(([t,[,d]]) => `<li style="grid-template-columns:1fr;gap:4px"><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join('');
 document.querySelectorAll('[data-welcu]').forEach(a => { a.href = CONFIG.WELCU; a.target = '_blank'; a.rel = 'noopener'; });
 if (CONFIG.BASES_URL) { $('bases').href = CONFIG.BASES_URL; $('bases').hidden = false; }
+
+// Aviso del juego: visible desde el 24 de diciembre a las 10:00 hasta el 31
+if (Date.now() >= new Date('2026-12-24T10:00:00-03:00') && Date.now() < new Date('2027-01-01T00:00:00-03:00')) $('navidad').hidden = false;
 
 function mostrar() {
   const vistas = [...document.querySelectorAll('[data-vista]')];

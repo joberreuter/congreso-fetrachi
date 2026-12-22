@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El pudú y la estrella · Congreso FETRACHI 2027</title>
+<meta name="description" content="Ayuda al pudú a llegar a la estrella y gana 20% de descuento para el 2º Congreso de Trail Running FETRACHI.">
+<meta name="theme-color" content="#071d3d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#071d3d;color:#fff;font:500 16px/1.5 Montserrat,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.panel{position:fixed;inset:0;display:grid;place-items:center;padding:20px;overflow:auto;background:rgba(4,17,38,.5)}
+.panel[hidden]{display:none}
+.tarjeta{width:min(420px,100%);background:#fff;color:#17243a;border-radius:16px;padding:26px 24px;text-align:center}
+h1,h2{margin:0;font-weight:900;font-size:1.75rem;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+p{margin:12px 0 0}
+.boton{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:14px;padding:10px 18px;border:2px solid #c62f45;border-radius:8px;background:#c62f45;color:#fff;font:700 1.02rem Montserrat,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.boton.linea{background:#fff;color:#1d437c;border-color:#2b5ea8}
+.boton:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid #2b5ea8;outline-offset:2px}
+.codigo{margin-top:16px;padding:14px 8px;border:2px dashed #1d7350;border-radius:10px;background:#eef8f3;color:#14573c;font-weight:900;font-size:min(1.2rem,3.9vw);white-space:nowrap;user-select:all;-webkit-user-select:all}
+.chico{font-size:.84rem;color:#526178}
+.volver{display:inline-block;margin-top:14px;color:#2b5ea8;font-weight:600;font-size:.92rem;padding:6px}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Juego: un pudú con zapatillas corre por un sendero de noche"></canvas>
+
+<div class="panel" id="inicio"><div class="tarjeta">
+  <h1>El pudú y la estrella</h1>
+  <p>Llévalo por el sendero hasta la estrella y gana <b>20% de descuento</b> adicional en tu inscripción al congreso.</p>
+  <p><b>Toca la pantalla para saltar</b> raíces, piedras y troncos. Tienes 3 vidas.</p>
+  <button class="boton" id="jugar">Jugar</button>
+  <a class="volver" href="../">Ir a la página del congreso</a>
+</div></div>
+
+<div class="panel" id="perdiste" hidden><div class="tarjeta">
+  <h2>¡Casi!</h2><p id="avance"></p>
+  <button class="boton" id="otra">Intentar de nuevo</button>
+  <button class="boton linea" id="ayuda" hidden>Llevar al pudú de la mano</button>
+</div></div>
+
+<div class="panel" id="ganaste" hidden><div class="tarjeta">
+  <h2>¡Llegaste a la estrella!</h2>
+  <p id="puntaje"></p>
+  <div class="codigo" id="codigo"></div>
+  <button class="boton linea" id="copiar">Copiar código</button>
+  <a class="boton" id="welcu" target="_blank" rel="noopener">Inscribirme con el descuento</a>
+  <p class="chico">20% sobre la preventa: tu inscripción queda en $19.600 + comisión. Válido hasta el 31 de diciembre de 2026, 23:59 h, y mientras queden cupos de preventa. No incluye talleres ni se acumula con los descuentos de estudiantes o clubes.</p>
+  <button class="boton linea" id="compartir">Compartir el juego</button>
+  <a class="volver" href="../">Ir a la página del congreso</a>
+</div></div>
+
+<div class="panel" id="termino" hidden><div class="tarjeta">
+  <h2>El regalo ya terminó</h2><p>El descuento de Navidad estuvo disponible hasta el 31 de diciembre. El congreso sigue: 7 y 8 de mayo en Valdivia.</p>
+  <a class="boton" href="../">Ir a la página del congreso</a>
+</div></div>
+
+<script>
+const FIN = new Date('2027-01-01T00:00:00-03:00');
+const WELCU = 'https://welcu.com/federacion-deportiva-nacional-de-carreras-de-montana-de-chile/2congreso';
+const codigo = () => atob('Q09OR1JFU08yMDI3TkFWSURBRDIw'); // solo evita leerlo de pasada: cualquiera puede compartirlo
+const $ = i => document.getElementById(i), cv = $('c'), x = cv.getContext('2d');
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const img = s => { const i = new Image(); i.src = s; return i; };
+const PUDU = [img('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22560%22 height=%22520%22 viewBox=%22-130 -175 280 260%22%3E%3Cg stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg fill=%22none%22 stroke=%22%237a4526%22 stroke-width=%2217%22%3E%3Cpath d=%22M-42 22-72 46-98 40%22/%3E%3Cpath d=%22M38 24 72 38 98 26%22/%3E%3C/g%3E%0A%3Cg fill=%22none%22 stroke=%22%23935632%22 stroke-width=%2218%22%3E%3Cpath d=%22M-30 26-46 58-70 66%22/%3E%3Cpath d=%22M50 22 62 54 88 58%22/%3E%3C/g%3E%0A%3Cg%3E%3Cpath d=%22M-106 32q-10 12 2 20l10-6 2-14Z%22 fill=%22%23ff5a6e%22 stroke=%22%23ff5a6e%22 stroke-width=%227%22/%3E%3Cpath d=%22M-80 60q-10 12 3 20l12-8 2-14Z%22 fill=%22%23ff5a6e%22 stroke=%22%23ff5a6e%22 stroke-width=%227%22/%3E%3Cpath d=%22M96 20q16 0 24 8l-4 8-22-2Z%22 fill=%22%23ff5a6e%22 stroke=%22%23ff5a6e%22 stroke-width=%227%22/%3E%3Cpath d=%22M86 52q16 0 26 8l-4 8-24-2Z%22 fill=%22%23ff5a6e%22 stroke=%22%23ff5a6e%22 stroke-width=%227%22/%3E%3C/g%3E%0A%3Cpath d=%22M-74-8Q-96-20-88-34-70-32-62-20Z%22 fill=%22%23b87449%22/%3E%0A%3Cpath d=%22M-78 4Q-76-42-22-44 20-46 50-40L70-86 108-66Q96-20 84 4 74 40 10 40-74 44-78 4Z%22 fill=%22%23a9653c%22/%3E%0A%3Cpath d=%22M-56 22Q0 44 66 20 40 42-6 40-40 40-56 22Z%22 fill=%22%23d9a077%22/%3E%0A%3Cpath d=%22M62-108Q40-134 52-146 74-138 80-114Z%22 fill=%22%23a9653c%22/%3E%3Cpath d=%22M65-114Q53-130 57-137 69-132 74-117Z%22 fill=%22%23eebf9d%22/%3E%0A%3Cellipse cx=%2298%22 cy=%22-88%22 rx=%2237%22 ry=%2230%22 fill=%22%23a9653c%22/%3E%3Cg transform=%22translate(66,-92) rotate(-62)%22%3E%3Cellipse cx=%220%22 cy=%22-24%22 rx=%2214%22 ry=%2227%22 fill=%22%23935632%22/%3E%3Cellipse cx=%221%22 cy=%22-22%22 rx=%227.500%22 ry=%2218%22 fill=%22%23eebf9d%22/%3E%3C/g%3E%3Cellipse cx=%22126%22 cy=%22-76%22 rx=%2221%22 ry=%2216%22 fill=%22%23d9a077%22/%3E%3Cellipse cx=%22141%22 cy=%22-82%22 rx=%228%22 ry=%226.500%22 fill=%22%232a1a14%22/%3E%0A%3Cpath d=%22M122-68q8 7 17 1%22 fill=%22none%22 stroke=%22%235e341d%22 stroke-width=%223.500%22/%3E%3Ccircle cx=%22104%22 cy=%22-92%22 r=%227%22 fill=%22%231d1310%22/%3E%3Ccircle cx=%22106.500%22 cy=%22-94.500%22 r=%222.400%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2292%22 cy=%22-74%22 r=%226.500%22 fill=%22%23ff8a8a%22 opacity=%22.55%22/%3E%0A%3Cpath d=%22M62-54Q84-38 108-52L104-34Q80-24 58-38Z%22 fill=%22%23e82848%22/%3E%3Cpath d=%22M64-42Q36-40 14-62L8-44Q32-22 62-28Z%22 fill=%22%23c91f3c%22/%3E%0A%3Cpath d=%22M72-112Q72-162 24-158 44-146 52-120Z%22 fill=%22%23e82848%22/%3E%3Cpath d=%22M58-108Q88-126 122-112%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2215%22/%3E%3Ccircle cx=%2223%22 cy=%22-157%22 r=%2212%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22125%22 cy=%22-104%22 r=%227%22 fill=%22%23ffe27a%22/%3E%3C/g%3E%3C/svg%3E'), img('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22560%22 height=%22520%22 viewBox=%22-130 -175 280 260%22%3E%3Cg stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg fill=%22none%22 stroke=%22%237a4526%22 stroke-width=%2217%22%3E%3Cpath d=%22M-42 22-34 50-12 58%22/%3E%3Cpath d=%22M38 24 30 50 8 60%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%23935632%22 stroke-width=%2218%22%3E%3Cpath d=%22M-30 26-26 54-4 66%22/%3E%3Cpath d=%22M50 22 46 52 26 66%22/%3E%3C/g%3E%0A%3Cg fill=%22%23ff5a6e%22 stroke=%22%23ff5a6e%22 stroke-width=%227%22%3E%3Cpath d=%22M-18 56h20l4 10-24 2Z%22/%3E%3Cpath d=%22M-10 66h20l4 10-24 2Z%22/%3E%3Cpath d=%22M2 58h20l4 10-24 2Z%22/%3E%3Cpath d=%22M20 66h20l4 10-24 2Z%22/%3E%3C/g%3E%0A%3Cpath d=%22M-74-8Q-96-20-88-34-70-32-62-20Z%22 fill=%22%23b87449%22/%3E%0A%3Cpath d=%22M-78 4Q-76-42-22-44 20-46 50-40L70-86 108-66Q96-20 84 4 74 40 10 40-74 44-78 4Z%22 fill=%22%23a9653c%22/%3E%0A%3Cpath d=%22M-56 22Q0 44 66 20 40 42-6 40-40 40-56 22Z%22 fill=%22%23d9a077%22/%3E%0A%3Cpath d=%22M62-108Q40-134 52-146 74-138 80-114Z%22 fill=%22%23a9653c%22/%3E%3Cpath d=%22M65-114Q53-130 57-137 69-132 74-117Z%22 fill=%22%23eebf9d%22/%3E%0A%3Cellipse cx=%2298%22 cy=%22-88%22 rx=%2237%22 ry=%2230%22 fill=%22%23a9653c%22/%3E%3Cg transform=%22translate(66,-92) rotate(-62)%22%3E%3Cellipse cx=%220%22 cy=%22-24%22 rx=%2214%22 ry=%2227%22 fill=%22%23935632%22/%3E%3Cellipse cx=%221%22 cy=%22-22%22 rx=%227.500%22 ry=%2218%22 fill=%22%23eebf9d%22/%3E%3C/g%3E%3Cellipse cx=%22126%22 cy=%22-76%22 rx=%2221%22 ry=%2216%22 fill=%22%23d9a077%22/%3E%3Cellipse cx=%22141%22 cy=%22-82%22 rx=%228%22 ry=%226.500%22 fill=%22%232a1a14%22/%3E%0A%3Cpath d=%22M122-68q8 7 17 1%22 fill=%22none%22 stroke=%22%235e341d%22 stroke-width=%223.500%22/%3E%3Ccircle cx=%22104%22 cy=%22-92%22 r=%227%22 fill=%22%231d1310%22/%3E%3Ccircle cx=%22106.500%22 cy=%22-94.500%22 r=%222.400%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2292%22 cy=%22-74%22 r=%226.500%22 fill=%22%23ff8a8a%22 opacity=%22.55%22/%3E%0A%3Cpath d=%22M62-54Q84-38 108-52L104-34Q80-24 58-38Z%22 fill=%22%23e82848%22/%3E%3Cpath d=%22M64-42Q36-40 14-62L8-44Q32-22 62-28Z%22 fill=%22%23c91f3c%22/%3E%0A%3Cpath d=%22M72-112Q72-162 24-158 44-146 52-120Z%22 fill=%22%23e82848%22/%3E%3Cpath d=%22M58-108Q88-126 122-112%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2215%22/%3E%3Ccircle cx=%2223%22 cy=%22-157%22 r=%2212%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22125%22 cy=%22-104%22 r=%227%22 fill=%22%23ffe27a%22/%3E%3C/g%3E%3C/svg%3E')];
+
+// ───── Mundo: alto lógico fijo, ancho según la pantalla ─────
+const H = 640, DURA = 28, SUELO = 520, G = 1900, SALTO = 820, V0 = 250, V1 = 310;
+let W = 360, esc = 1;
+function medir() {
+  const r = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+  cv.width = w * r; cv.height = h * r; esc = h * r / H; W = w / h * H;
+  if (W > 1100) W = 1100, esc = w * r / W; // pantallas muy anchas
+}
+addEventListener('resize', medir); medir();
+
+let e, modo = 'espera', intentos = 0;
+function nuevo(facil) {
+  e = { t: 0, d: 0, y: 0, vy: 0, vidas: 3, luces: 0, golpe: 0, pide: 0, facil, obst: [], foco: [], conf: [] };
+  let d = 620;
+  const meta = V0 * DURA + (V1 - V0) * DURA / 2; e.meta = meta;
+  while (d < meta - 420) {
+    const tipo = Math.floor(Math.random() * 3), dim = [[46, 24], [40, 32], [52, 36]][tipo];
+    if (!facil) e.obst.push({ d, tipo, w: dim[0], h: dim[1] });
+    for (let k = -1; k <= 1; k++) e.foco.push({ d: d + k * 62, y: (k ? 100 : 140) - (facil ? 85 : 0), c: e.foco.length % 4 });
+    const hueco = 440 + Math.random() * 260;
+    if (hueco > 560) e.foco.push({ d: d + hueco / 2, y: 40, c: e.foco.length % 4 });
+    d += hueco;
+  }
+}
+const pos = () => Math.min(W * .24, 230);
+function saltar() { if (modo === 'juego') e.pide = .16; }
+
+function avanzar(dt) {
+  if (modo === 'llegada') { e.t += dt; e.conf.forEach(c => { c.x += c.vx * dt; c.y += c.vy * dt; c.vy += 320 * dt; }); return; }
+  e.t += dt; e.d += (V0 + (V1 - V0) * Math.min(1, e.t / DURA)) * dt;
+  e.golpe = Math.max(0, e.golpe - dt); e.pide = Math.max(0, e.pide - dt);
+  if (e.pide && e.y === 0) { e.vy = SALTO; e.pide = 0; }
+  if (e.vy || e.y) { e.y += e.vy * dt - G * dt * dt / 2; e.vy -= G * dt; if (e.y <= 0) { e.y = 0; e.vy = 0; } }
+  for (const o of e.obst) if (!e.golpe && Math.abs(o.d - e.d) < o.w / 2 + 22 && e.y < o.h - 4) {
+    e.golpe = 1.3; if (--e.vidas === 0) return perder();
+  }
+  for (const f of e.foco) if (!f.ok && Math.abs(f.d - e.d) < 42 && Math.abs(f.y - e.y - 42) < 62) { f.ok = 1; e.luces++; }
+  if (e.d >= e.meta) ganar();
+}
+
+function perder() {
+  modo = 'fin'; intentos++;
+  $('avance').textContent = `Hiciste el ${Math.floor(e.d / e.meta * 100)}% del sendero. El pudú se sacude el polvo y quiere volver a intentarlo.`;
+  $('ayuda').hidden = intentos < 3; $('perdiste').hidden = false; $('otra').focus();
+}
+function ganar() {
+  modo = 'llegada'; e.t = 0; e.y = 0;
+  if (!calmo) for (let i = 0; i < 90; i++) e.conf.push({ x: W / 2, y: 230, vx: (Math.random() - .5) * 620, vy: -Math.random() * 460, c: i % 4 });
+  $('puntaje').textContent = `Juntaste ${e.luces} de ${e.foco.length} luces. Este es tu regalo:`;
+  $('codigo').textContent = codigo(); $('welcu').href = WELCU;
+  setTimeout(() => { $('ganaste').hidden = false; $('copiar').focus({ preventScroll: true }); }, calmo ? 200 : 1100);
+}
+function empezar(facil) {
+  if (Date.now() >= FIN) return cerrar();
+  document.querySelectorAll('.panel').forEach(p => p.hidden = true); document.activeElement?.blur(); nuevo(facil === true); modo = 'juego';
+}
+function cerrar() { document.querySelectorAll('.panel').forEach(p => p.hidden = true); $('termino').hidden = false; modo = 'fin'; }
+
+// ───── Dibujo ─────
+const COL = ['#ffd34d', '#ff5a6e', '#ffffff', '#5cc8ff'];
+const est = Array.from({ length: 70 }, (_, i) => [(i * 263.7) % 1100, (i * 97.3) % 380, 1 + i % 3 * .5]);
+function cerros(vel, base, alto, paso, color) {
+  x.fillStyle = color; x.beginPath(); x.moveTo(0, H);
+  const o = e.d * vel, k0 = Math.floor(o / paso) - 1;
+  for (let k = k0; k * paso - o < W + paso * 2; k++) { const n = Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1; x.lineTo(k * paso - o, base - (k % 2 ? alto * (.55 + n * .45) : alto * n * .3)); }
+  x.lineTo(W, H); x.fill();
+}
+function pinos(vel, base, color) {
+  x.fillStyle = color; const o = e.d * vel, p = 74;
+  for (let k = Math.floor(o / p) - 1; k * p - o < W + p; k++) { const n = Math.abs(Math.sin(k * 78.233) * 9631.7) % 1, a = 60 + n * 70, X = k * p - o + n * 30;
+    for (let j = 0; j < 3; j++) { const y = base - a * j * .28, w = (1 - j * .24) * a * .36; x.beginPath(); x.moveTo(X - w, y); x.lineTo(X, y - a * .5); x.lineTo(X + w, y); x.fill(); } }
+}
+function estrella(X, Y, r) { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; x.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } x.closePath(); x.lineJoin = 'round'; x.lineWidth = r * .16; x.fill(); x.stroke(); }
+function obstaculo(o, X) {
+  x.lineCap = 'round';
+  if (o.tipo === 0) { x.strokeStyle = '#6b4226'; x.lineWidth = 9; for (const [a, b, h] of [[-26, 6, 24], [-6, 27, 19]]) { x.beginPath(); x.moveTo(X + a, SUELO + 3); x.quadraticCurveTo(X + (a + b) / 2, SUELO - h * 1.75, X + b, SUELO + 3); x.stroke(); } }
+  else if (o.tipo === 1) { x.fillStyle = '#7c8ba1'; x.beginPath(); x.moveTo(X - 23, SUELO + 3); x.lineTo(X - 17, SUELO - 20); x.lineTo(X - 2, SUELO - 33); x.lineTo(X + 15, SUELO - 23); x.lineTo(X + 23, SUELO + 3); x.fill(); x.fillStyle = '#a9b6c8'; x.beginPath(); x.moveTo(X - 17, SUELO - 20); x.lineTo(X - 2, SUELO - 33); x.lineTo(X + 2, SUELO - 14); x.fill(); }
+  else { x.fillStyle = '#7a4d2b'; x.fillRect(X - 24, SUELO - 34, 42, 37); x.beginPath(); x.ellipse(X - 24, SUELO - 15.5, 9, 18.5, 0, 0, 7); x.fill(); x.fillStyle = '#d9a877'; x.beginPath(); x.ellipse(X + 18, SUELO - 15.5, 10, 18.5, 0, 0, 7); x.fill(); x.strokeStyle = '#a87444'; x.lineWidth = 2; x.beginPath(); x.ellipse(X + 18, SUELO - 15.5, 5, 10, 0, 0, 7); x.stroke(); }
+}
+function dibujar(T) {
+  x.setTransform(esc, 0, 0, esc, 0, Math.max(0, cv.height - H * esc)); const top = -Math.max(0, cv.height - H * esc) / esc;
+  const g = x.createLinearGradient(0, 0, 0, SUELO); g.addColorStop(0, '#071d3d'); g.addColorStop(.6, '#0a4a86'); g.addColorStop(1, '#0068b0');
+  x.fillStyle = g; x.fillRect(0, top - 1, W + 2, H - top + 2);
+  x.fillStyle = '#fff'; for (const [a, b, r] of est) if (a < W) { x.globalAlpha = .4 + r * .25; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); } x.globalAlpha = 1;
+  cerros(.08, 470, 230, 150, '#0a3f74'); cerros(.2, 505, 130, 110, '#083566'); pinos(.45, SUELO - 4, '#0d5a4b');
+  x.fillStyle = '#083a35'; x.fillRect(0, SUELO - 8, W + 2, H); x.fillStyle = '#f3dcae'; x.fillRect(0, SUELO, W + 2, 26); x.fillStyle = '#d8bd86';
+  for (let k = Math.floor(e.d / 46); k * 46 - e.d < W; k++) x.fillRect(k * 46 - e.d, SUELO + 9 + (k % 3 + 3) % 3 * 4, 14, 3);
+  x.fillStyle = '#062b2b'; x.fillRect(0, SUELO + 26, W + 2, H);
+  const px = pos(), sx = d => d - e.d + px, mx = sx(e.meta) + 60;
+  if (mx < W + 240) { // árbol de llegada
+    ['#0d5a4b', '#13705a', '#1a866a', '#239b79'].forEach((c, i) => { x.fillStyle = c; const y = SUELO - i * 62, w = 105 - i * 20; x.beginPath(); x.moveTo(mx - w, y); x.lineTo(mx, y - 125); x.lineTo(mx + w, y); x.fill(); });
+    for (let i = 0; i < 13; i++) { const y = SUELO - 22 - i * 20, w = (SUELO + 20 - y < 0 ? 0 : 78 - i * 5.4); x.fillStyle = COL[i % 4]; x.beginPath(); x.arc(mx + Math.sin(i * 1.9) * w * .8, y, 5, 0, 7); x.fill(); }
+    const h = x.createRadialGradient(mx, SUELO - 325, 0, mx, SUELO - 325, 95); h.addColorStop(0, 'rgba(255,211,77,.6)'); h.addColorStop(1, 'rgba(255,211,77,0)'); x.fillStyle = h; x.fillRect(mx - 95, SUELO - 420, 190, 190);
+    x.fillStyle = x.strokeStyle = '#ffd34d'; estrella(mx, SUELO - 325, 36);
+  }
+  for (const f of e.foco) if (!f.ok) { const X = sx(f.d); if (X > -20 && X < W + 20) { const Y = SUELO - 6 - f.y; x.fillStyle = COL[f.c]; x.globalAlpha = .25; x.beginPath(); x.arc(X, Y, 17, 0, 7); x.fill(); x.globalAlpha = 1; x.beginPath(); x.arc(X, Y, 7.5, 0, 7); x.fill(); } }
+  for (const o of e.obst) { const X = sx(o.d); if (X > -60 && X < W + 60) obstaculo(o, X); }
+  // pudú
+  const corre = modo === 'juego', aire = e.y > 0, fr = aire ? 0 : corre && Math.floor(e.d / 34) % 2, Y = SUELO - e.y - (corre && !aire ? Math.abs(Math.sin(e.d / 22)) * 4 : 0);
+  if (!(e.golpe && !calmo && Math.floor(e.golpe * 12) % 2)) {
+    x.save(); x.translate(px, Y - 40); if (aire) x.rotate(-e.vy / 5200); if (e.golpe) x.globalAlpha = .75;
+    const l = x.createLinearGradient(52, 0, 190, 0); l.addColorStop(0, 'rgba(255,233,143,.55)'); l.addColorStop(1, 'rgba(255,233,143,0)'); x.fillStyle = l; x.beginPath(); x.moveTo(54, -32); x.lineTo(190, -62); x.lineTo(190, 12); x.fill();
+    const p = PUDU[fr ? 1 : 0]; if (p.complete) x.drawImage(p, -63, -75, 129, 120); x.restore();
+  }
+  // marcador
+  if (modo === 'juego') {
+    const a = 20, b = W - 20, y = Math.max(top + 26, 26) + 34; x.lineCap = 'round'; x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 6; x.beginPath(); x.moveTo(a, y); x.lineTo(b - 16, y); x.stroke();
+    x.strokeStyle = '#f3dcae'; x.beginPath(); x.moveTo(a, y); x.lineTo(a + (b - 16 - a) * Math.min(1, e.d / e.meta), y); x.stroke(); x.fillStyle = x.strokeStyle = '#ffd34d'; estrella(b - 6, y, 11);
+    x.font = '700 17px Montserrat, sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText('Vidas: ' + e.vidas, a, y - 18); x.textAlign = 'right'; x.fillText('Luces: ' + e.luces, b, y - 18);
+    if (e.t < 2.2 && !e.facil) { x.textAlign = 'center'; x.font = '900 25px Montserrat, sans-serif'; x.fillText('Toca para saltar', W / 2, 210); }
+  }
+  for (const c of e.conf) { x.fillStyle = COL[c.c]; x.fillRect(c.x, c.y, 8, 8); }
+}
+
+let antes = 0;
+function ciclo(T) {
+  let dt = Math.min(.1, (T - antes) / 1000 || 0); antes = T;
+  while (dt > 0 && (modo === 'juego' || modo === 'llegada')) { avanzar(Math.min(dt, 1 / 60)); dt -= 1 / 60; }
+  dibujar(T); requestAnimationFrame(ciclo);
+}
+cv.addEventListener('pointerdown', ev => { ev.preventDefault(); saltar(); });
+addEventListener('keydown', ev => { if (['Space', 'ArrowUp'].includes(ev.code) && modo === 'juego') { ev.preventDefault(); if (!ev.repeat) saltar(); } });
+$('jugar').onclick = $('otra').onclick = () => empezar(); $('ayuda').onclick = () => empezar(true);
+$('copiar').onclick = async () => { try { await navigator.clipboard.writeText(codigo()); $('copiar').textContent = 'Código copiado'; } catch { getSelection().selectAllChildren($('codigo')); $('copiar').textContent = 'Mantén presionado el código para copiarlo'; } };
+$('compartir').onclick = async () => { const d = { title: 'El pudú y la estrella', text: 'Ayuda al pudú a llegar a la estrella y gana 20% de descuento para el Congreso de Trail Running FETRACHI', url: location.href.split(/[?#]/)[0] };
+  try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); $('compartir').textContent = 'Enlace copiado'; } } catch {} };
+nuevo(); if (Date.now() >= FIN) cerrar(); requestAnimationFrame(ciclo);
+</script>
+</body>
+</html>
