@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La Última Carrera del Año · Congreso FETRACHI 2027</title>
-<meta name="description" content="Ayuda al pudú a llegar a la estrella y gana 20% de descuento para el 2º Congreso de Trail Running FETRACHI.">
+<meta name="description" content="Ayuda al pudú a llegar a la estrella y gana hasta 20% de descuento para el 2º Congreso de Trail Running FETRACHI.">
 <meta name="theme-color" content="#071d3d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;900&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ p{margin:12px 0 0}
 
 <div class="panel" id="inicio"><div class="tarjeta">
   <h1>La Última Carrera del Año</h1>
-  <p>Llévalo por el sendero hasta la estrella y gana <b>20% de descuento</b> adicional en tu inscripción al congreso.</p>
+  <p>Llévalo por el sendero hasta la estrella y gana <b>10% de descuento</b> adicional en tu inscripción. Si juntas <b>41 luces o más, ganas 20%</b>.</p>
   <p><b>Toca la pantalla para saltar</b> raíces, piedras, troncos y a uno que otro hater. Cuando aparezca el camarógrafo, el pudú va a acelerar para salir bien: ¡que no tropiece en cámara! Tienes 3 vidas.</p>
   <button class="boton" id="jugar">Jugar</button>
   <a class="volver" href="../">Ir a la página del congreso</a>
@@ -44,12 +44,13 @@ p{margin:12px 0 0}
 </div></div>
 
 <div class="panel" id="ganaste" hidden><div class="tarjeta">
-  <h2>¡Llegaste a la estrella!</h2>
+  <h2 id="titulo"></h2>
   <p id="puntaje"></p>
   <div class="codigo" id="codigo"></div>
   <button class="boton linea" id="copiar">Copiar código</button>
+  <button class="boton linea" id="mejorar">Intentar por el 20%</button>
   <a class="boton" id="welcu" target="_blank" rel="noopener">Inscribirme con el descuento</a>
-  <p class="chico"><b>Cómo usarlo:</b> en Welcu, agrega un ticket de la Etapa 1, presiona "Aplicar código promocional" y pega el código. Tu inscripción queda en $19.600 + comisión.</p>
+  <p class="chico"><b>Cómo usarlo:</b> en Welcu, agrega un ticket de la Etapa 1, presiona "Aplicar código promocional" y pega el código. Tu inscripción queda en <span id="precio"></span> + comisión.</p>
   <p class="chico">Cupos limitados. Válido hasta el 31 de diciembre de 2026, 23:59 h, y mientras quede preventa. No incluye talleres ni se acumula con los descuentos de estudiantes o clubes.</p>
   <button class="boton linea" id="compartir">Compartir el juego</button>
   <a class="volver" href="../">Ir a la página del congreso</a>
@@ -63,7 +64,12 @@ p{margin:12px 0 0}
 <script>
 const FIN = new Date('2027-01-01T00:00:00-03:00');
 const WELCU = 'https://welcu.com/federacion-deportiva-nacional-de-carreras-de-montana-de-chile/2congreso';
-const codigo = () => atob('Q09OR1JFU08yMDI3TkFWSURBRDIw'); // solo evita leerlo de pasada: cualquiera puede compartirlo
+// Luces: siempre el mismo total, para que la meta sea igual en todas las partidas
+const TOTAL = 46, META = 41;
+// base64 solo evita leerlos de pasada: cualquiera puede compartirlos
+const PREMIOS = { 10: ['Q09OR1JFU08yMDI3TkFWSURBRDEw', '$22.050'], 20: ['Q09OR1JFU08yMDI3TkFWSURBRDIw', '$19.600'] };
+let premio = 10;
+const codigo = () => atob(PREMIOS[premio][0]);
 const $ = i => document.getElementById(i), cv = $('c'), x = cv.getContext('2d');
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const img = s => { const i = new Image(); i.src = s; return i; };
@@ -86,16 +92,22 @@ function nuevo(facil) {
   e = { t: 0, d: 0, y: 0, vy: 0, vidas: 3, luces: 0, golpe: 0, pide: 0, facil, obst: [], foco: [], conf: [], tomas: 0, haters: 0, pro: 0, aviso: 0, dice: '',
     cam: [7 + Math.random() * 2, 18 + Math.random() * 2].map(t => ({ t })) };
   const frases = [...FRASES].sort(() => Math.random() - .5); let n = 0;
-  let d = 620;
+  let d = 620; const huecos = [];
   const meta = V0 * DURA + (V1 - V0) * DURA / 2; e.meta = meta;
   while (d < meta - 420) {
     const tipo = n % 4 === 2 && n < 15 ? 3 : Math.floor(Math.random() * 3), dim = [[46, 24], [40, 32], [52, 36], [38, 36]][tipo]; n++;
     if (!facil) e.obst.push({ d, tipo, w: dim[0], h: dim[1], frase: tipo === 3 ? frases.pop() : '' });
     for (let k = -1; k <= 1; k++) e.foco.push({ d: d + k * 62, y: (k ? 100 : 140) - (facil ? 85 : 0), c: e.foco.length % 4 });
     const hueco = 440 + Math.random() * 260;
-    if (hueco > 560) e.foco.push({ d: d + hueco / 2, y: 40, c: e.foco.length % 4 });
+    huecos.push(d + hueco / 2);
     d += hueco;
   }
+  huecos.pop(); huecos.unshift(330);
+  for (let i = 0, k = 0; e.foco.length < TOTAL; i++) { // completa con luces a ras de suelo entre obstáculos
+    if (i === huecos.length) { i = 0; k++; }
+    e.foco.push({ d: huecos[i] + [0, 44, -44, 88][k % 4], y: 40, c: e.foco.length % 4 });
+  }
+  e.foco.length = TOTAL;
 }
 const pos = () => Math.min(W * .24, 230);
 function saltar() { if (modo === 'juego') e.pide = .16; }
@@ -128,11 +140,15 @@ function perder() {
 function ganar() {
   modo = 'llegada'; e.t = 0; e.y = 0;
   if (!calmo) for (let i = 0; i < 90; i++) e.conf.push({ x: W / 2, y: 230, vx: (Math.random() - .5) * 620, vy: -Math.random() * 460, c: i % 4 });
-  $('puntaje').textContent = `Juntaste ${e.luces} de ${e.foco.length} luces` + (e.haters ? `, dejaste atrás a ${e.haters} ${e.haters === 1 ? 'hater' : 'haters'}` : '') + (e.tomas ? ` y saliste impecable en ${e.tomas === 1 ? 'un video' : e.tomas + ' videos'}` : '') + '. Este es tu regalo:';
+  premio = !e.facil && e.luces >= META ? 20 : 10; // la versión sin obstáculos siempre da 10%
+  $('titulo').textContent = premio === 20 ? '¡Ganaste 20%!' : '¡Ganaste 10%!'; $('precio').textContent = PREMIOS[premio][1];
+  $('mejorar').hidden = premio === 20;
+  $('puntaje').textContent = `Juntaste ${e.luces} de ${e.foco.length} luces` + (e.haters ? `, dejaste atrás a ${e.haters} ${e.haters === 1 ? 'hater' : 'haters'}` : '') + (e.tomas ? ` y saliste impecable en ${e.tomas === 1 ? 'un video' : e.tomas + ' videos'}` : '') + (premio === 20 ? '. Este es tu regalo:' : e.facil ? '. Este es tu regalo. Con 41 luces en el sendero con obstáculos ganas 20%.' : `. Este es tu regalo. Te ${META - e.luces === 1 ? 'faltó 1 luz' : 'faltaron ' + (META - e.luces) + ' luces'} para el 20%.`);
   $('codigo').textContent = codigo(); $('welcu').href = WELCU;
   setTimeout(() => { $('ganaste').hidden = false; $('copiar').focus({ preventScroll: true }); }, calmo ? 200 : 1100);
 }
 function empezar(facil) {
+  $('copiar').textContent = 'Copiar código';
   if (Date.now() >= FIN) return cerrar();
   document.querySelectorAll('.panel').forEach(p => p.hidden = true); document.activeElement?.blur(); nuevo(facil === true); modo = 'juego';
 }
@@ -218,7 +234,7 @@ function dibujar(T) {
   if (modo === 'juego') {
     const a = 20, b = W - 20, y = Math.max(top + 26, 26) + 34; x.lineCap = 'round'; x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 6; x.beginPath(); x.moveTo(a, y); x.lineTo(b - 16, y); x.stroke();
     x.strokeStyle = '#f3dcae'; x.beginPath(); x.moveTo(a, y); x.lineTo(a + (b - 16 - a) * Math.min(1, e.d / e.meta), y); x.stroke(); x.fillStyle = x.strokeStyle = '#ffd34d'; estrella(b - 6, y, 11);
-    x.font = '700 17px Montserrat, sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText('Vidas: ' + e.vidas, a, y - 18); x.textAlign = 'right'; x.fillText('Luces: ' + e.luces, b, y - 18);
+    x.font = '700 17px Montserrat, sans-serif'; x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText('Vidas: ' + e.vidas, a, y - 18); x.textAlign = 'right'; if (e.luces >= META && !e.facil) x.fillStyle = '#ffd34d'; x.fillText(e.facil ? 'Luces: ' + e.luces : `Luces: ${e.luces} de ${META}`, b, y - 18);
     if (e.t < 2.2 && !e.facil) { x.textAlign = 'center'; x.font = '900 25px Montserrat, sans-serif'; x.fillText('Toca para saltar', W / 2, 210); }
   }
   for (const c of e.conf) { x.fillStyle = COL[c.c]; x.fillRect(c.x, c.y, 8, 8); }
@@ -232,9 +248,9 @@ function ciclo(T) {
 }
 cv.addEventListener('pointerdown', ev => { ev.preventDefault(); saltar(); });
 addEventListener('keydown', ev => { if (['Space', 'ArrowUp'].includes(ev.code) && modo === 'juego') { ev.preventDefault(); if (!ev.repeat) saltar(); } });
-$('jugar').onclick = $('otra').onclick = () => empezar(); $('ayuda').onclick = () => empezar(true);
+$('jugar').onclick = $('otra').onclick = $('mejorar').onclick = () => empezar(); $('ayuda').onclick = () => empezar(true);
 $('copiar').onclick = async () => { try { await navigator.clipboard.writeText(codigo()); $('copiar').textContent = 'Código copiado'; } catch { getSelection().selectAllChildren($('codigo')); $('copiar').textContent = 'Mantén presionado el código para copiarlo'; } };
-$('compartir').onclick = async () => { const d = { title: 'La Última Carrera del Año', text: 'Ayuda al pudú a llegar a la estrella y gana 20% de descuento para el Congreso de Trail Running FETRACHI', url: location.href.split(/[?#]/)[0] };
+$('compartir').onclick = async () => { const d = { title: 'La Última Carrera del Año', text: 'Ayuda al pudú a llegar a la estrella y gana hasta 20% de descuento para el Congreso de Trail Running FETRACHI', url: location.href.split(/[?#]/)[0] };
   try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); $('compartir').textContent = 'Enlace copiado'; } } catch {} };
 nuevo(); if (Date.now() >= FIN) cerrar(); requestAnimationFrame(ciclo);
 </script>
