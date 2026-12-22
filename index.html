@@ -293,8 +293,8 @@ $('tiposInfo').innerHTML = Object.entries(TIPOS).map(([t,[,d]]) => `<li style="g
 document.querySelectorAll('[data-welcu]').forEach(a => { a.href = CONFIG.WELCU; a.target = '_blank'; a.rel = 'noopener'; });
 if (CONFIG.BASES_URL) { $('bases').href = CONFIG.BASES_URL; $('bases').hidden = false; }
 
-// Aviso del juego: visible desde el 24 de diciembre a las 10:00 hasta el 31
-if (Date.now() >= new Date('2026-12-24T10:00:00-03:00') && Date.now() < new Date('2027-01-01T00:00:00-03:00')) $('navidad').hidden = false;
+// Aviso del juego: visible desde el 23 de diciembre a las 10:00 hasta el 31
+if (Date.now() >= new Date('2026-12-23T10:00:00-03:00') && Date.now() < new Date('2027-01-01T00:00:00-03:00')) $('navidad').hidden = false;
 
 function mostrar() {
   const vistas = [...document.querySelectorAll('[data-vista]')];
